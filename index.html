@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="广告主侧智能诊断产品交互 Demo，使用模拟数据展示增长机会、投放漏斗与优化闭环。"
+    />
+    <title>广告主侧智能诊断 Demo</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="sidebar" aria-label="主导航">
+        <div class="brand-mark" aria-label="智能诊断">诊</div>
+        <nav class="primary-nav">
+          <button class="nav-item is-active" type="button" data-page="overview">
+            <i data-lucide="layout-dashboard"></i>
+            <span>总览</span>
+          </button>
+          <button class="nav-item" type="button" data-page="growth">
+            <i data-lucide="trending-up"></i>
+            <span>增长</span>
+          </button>
+          <button class="nav-item" type="button" data-page="funnel">
+            <i data-lucide="filter"></i>
+            <span>漏斗</span>
+          </button>
+          <button class="nav-item" type="button" data-page="records">
+            <i data-lucide="history"></i>
+            <span>记录</span>
+          </button>
+        </nav>
+        <button class="sidebar-help icon-button" type="button" aria-label="诊断说明" title="诊断说明">
+          <i data-lucide="circle-help"></i>
+        </button>
+      </aside>
+
+      <main class="main-shell">
+        <header class="topbar">
+          <div class="product-heading">
+            <div class="title-line">
+              <h1>广告主侧智能诊断</h1>
+              <span class="simulation-badge">模拟数据</span>
+            </div>
+            <p>基于自身投放数据定位增长机会，并完成可控优化</p>
+          </div>
+          <div class="topbar-actions">
+            <button class="button button-secondary" type="button" id="export-report">
+              <i data-lucide="download"></i>
+              <span>导出诊断</span>
+            </button>
+            <button class="button button-primary" type="button" id="open-primary-plan" aria-label="查看首要方案" title="查看首要方案">
+              <span>查看首要方案</span>
+              <i data-lucide="arrow-right"></i>
+            </button>
+          </div>
+        </header>
+
+        <section class="context-bar" aria-label="诊断范围">
+          <label class="context-field">
+            <span>账户</span>
+            <select id="account-filter">
+              <option>教育培训示例账户</option>
+              <option>本地生活示例账户</option>
+            </select>
+          </label>
+          <label class="context-field">
+            <span>项目</span>
+            <select id="project-filter">
+              <option value="career">职业资格课</option>
+              <option value="skills">技能提升课</option>
+              <option value="education">学历提升课</option>
+            </select>
+          </label>
+          <label class="context-field">
+            <span>计划</span>
+            <select id="campaign-filter">
+              <option value="all">全部计划</option>
+              <option>搜索推广 A</option>
+              <option>搜索推广 B</option>
+            </select>
+          </label>
+          <div class="context-meta">
+            <span><i data-lucide="calendar-days"></i>近 7 天 vs 自身近 30 天均值</span>
+            <span id="project-goal-meta"><i data-lucide="target"></i>目标 CPA ¥95</span>
+            <span id="project-guardrail-meta"><i data-lucide="shield-check"></i>CPA 护栏 ≤ ¥105</span>
+          </div>
+        </section>
+
+        <div class="page-content">
+          <section class="page-view is-active" id="overview-view" data-view="overview"></section>
+          <section class="page-view" id="growth-view" data-view="growth"></section>
+          <section class="page-view" id="funnel-view" data-view="funnel"></section>
+          <section class="page-view" id="records-view" data-view="records"></section>
+        </div>
+      </main>
+    </div>
+
+    <div class="drawer-backdrop" id="drawer-backdrop" hidden></div>
+    <aside class="plan-drawer" id="plan-drawer" aria-hidden="true" aria-labelledby="drawer-title">
+      <header class="drawer-header">
+        <div>
+          <span class="drawer-kicker" id="drawer-kicker">方案预览</span>
+          <h2 id="drawer-title">优化方案</h2>
+        </div>
+        <button class="icon-button" type="button" id="close-drawer" aria-label="关闭方案" title="关闭">
+          <i data-lucide="x"></i>
+        </button>
+      </header>
+      <div class="drawer-body" id="drawer-body"></div>
+      <footer class="drawer-footer" id="drawer-footer"></footer>
+    </aside>
+
+    <div class="dialog-backdrop" id="dialog-backdrop" hidden>
+      <section class="confirm-dialog" role="dialog" aria-modal="true" aria-labelledby="confirm-title">
+        <div class="dialog-icon"><i data-lucide="shield-check"></i></div>
+        <h2 id="confirm-title">确认执行方案？</h2>
+        <p id="confirm-copy">系统将在护栏范围内更新设置，执行后可在优化记录中查看进度。</p>
+        <div class="dialog-summary" id="confirm-summary"></div>
+        <div class="dialog-actions">
+          <button class="button button-secondary" type="button" id="cancel-confirm">返回检查</button>
+          <button class="button button-primary" type="button" id="confirm-action">确认执行</button>
+        </div>
+      </section>
+    </div>
+
+    <div class="toast" id="toast" role="status" aria-live="polite" aria-atomic="true">
+      <i data-lucide="circle-check"></i>
+      <div>
+        <strong id="toast-title">操作成功</strong>
+        <span id="toast-copy">可在优化记录中查看进度</span>
+      </div>
+    </div>
+
+    <script src="vendor/lucide.min.js"></script>
+    <script src="app.js"></script>
+  </body>
+</html>
